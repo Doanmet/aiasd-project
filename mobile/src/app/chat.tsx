@@ -27,6 +27,10 @@ export default function ChatScreen() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [reportingId, setReportingId] = useState<string | null>(null);
+  const [reportReason, setReportReason] = useState('');
+  const [reportFeedback, setReportFeedback] = useState('');
+  const [reportBusy, setReportBusy] = useState(false);
 
   async function sendMessage() {
     const message = question.trim();
@@ -63,9 +67,36 @@ export default function ChatScreen() {
         { id: 'assistant-' + Date.now(), role: 'assistant', text: data.answer },
       ]);
     } catch {
-      setError('Could not reach the server. Check your Wi-Fi connection.');
+      setError('Could not reach the server. Check Wi-Fi.');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function submitReport(answer: string) {
+    const reason = reportReason.trim();
+    if (!reason || reportBusy) return;
+
+    setReportBusy(true);
+    setReportFeedback('');
+    try {
+      const { status, data } = await api('POST', '/chat/report', { answer, reason });
+      if (status === 401) {
+        setToken('');
+        router.replace('/');
+        return;
+      }
+      if (status !== 201 || data.received !== true) {
+        setReportFeedback(errorText(data, 'Could not send the report. Try again.'));
+        return;
+      }
+      setReportFeedback('Report sent. Thank you.');
+      setReportingId(null);
+      setReportReason('');
+    } catch {
+      setReportFeedback('Could not reach the server. Check Wi-Fi.');
+    } finally {
+      setReportBusy(false);
     }
   }
 
@@ -93,12 +124,52 @@ export default function ChatScreen() {
                     <Text style={styles.userLabel}>You</Text>
                   )}
                   <Text style={styles.messageText}>{item.text}</Text>
+                  {item.role === 'assistant' && (
+                    <View style={styles.reportArea}>
+                      {reportingId === item.id ? (
+                        <>
+                          <TextInput
+                            accessibilityLabel="Why report this answer?"
+                            editable={!reportBusy}
+                            multiline
+                            onChangeText={setReportReason}
+                            placeholder="Why report this answer?"
+                            placeholderTextColor="#667085"
+                            style={styles.reportInput}
+                            value={reportReason}
+                          />
+                          <Pressable
+                            accessibilityRole="button"
+                            disabled={reportBusy || !reportReason.trim()}
+                            onPress={() => void submitReport(item.text)}
+                            style={[styles.reportSubmit, (reportBusy || !reportReason.trim()) && styles.disabled]}>
+                            {reportBusy ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.reportSubmitText}>Send</Text>}
+                          </Pressable>
+                          <Pressable
+                            accessibilityRole="button"
+                            disabled={reportBusy}
+                            onPress={() => { setReportingId(null); setReportReason(''); }}
+                            style={styles.reportCancel}>
+                            <Text style={styles.reportCancelText}>Cancel</Text>
+                          </Pressable>
+                        </>
+                      ) : (
+                        <Pressable
+                          accessibilityRole="button"
+                          onPress={() => { setReportingId(item.id); setReportReason(''); setReportFeedback(''); }}
+                          style={styles.reportButton}>
+                          <Text style={styles.reportButtonText}>Report</Text>
+                        </Pressable>
+                      )}
+                    </View>
+                  )}
                 </View>
               ))
             )}
             {busy && <ActivityIndicator accessibilityLabel="Waiting for an answer" color="#2457A7" />}
           </View>
 
+          {!!reportFeedback && <Text accessibilityRole="alert" style={styles.reportFeedback}>{reportFeedback}</Text>}
           <View style={styles.composer}>
             <Text style={styles.label}>Your question</Text>
             <TextInput
@@ -147,6 +218,15 @@ const styles = StyleSheet.create({
   answerLabel: { color: '#2457A7', fontSize: 13, fontWeight: '800' },
   userLabel: { color: '#475467', fontSize: 13, fontWeight: '700' },
   messageText: { color: '#202938', fontSize: 15, lineHeight: 22 },
+  reportArea: { alignItems: 'flex-start', gap: 8, marginTop: 4, width: '100%' },
+  reportButton: { borderColor: '#98A2B3', borderRadius: 7, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 7 },
+  reportButtonText: { color: '#344054', fontSize: 13, fontWeight: '600' },
+  reportInput: { backgroundColor: '#FFFFFF', borderColor: '#CBD5E1', borderRadius: 8, borderWidth: 1, color: '#202938', minHeight: 64, padding: 10, width: '100%' },
+  reportSubmit: { alignItems: 'center', backgroundColor: '#2457A7', borderRadius: 8, justifyContent: 'center', minHeight: 40, paddingHorizontal: 12, width: '100%' },
+  reportSubmitText: { color: '#FFFFFF', fontWeight: '700' },
+  reportCancel: { paddingVertical: 5 },
+  reportCancelText: { color: '#475467', fontSize: 13 },
+  reportFeedback: { color: '#344054', fontSize: 14, lineHeight: 20 },
   composer: { backgroundColor: '#FFFFFF', borderColor: '#DCE3ED', borderRadius: 14, borderWidth: 1, gap: 12, padding: 16 },
   label: { color: '#202938', fontSize: 14, fontWeight: '600' },
   input: { backgroundColor: '#FFFFFF', borderColor: '#CBD5E1', borderRadius: 9, borderWidth: 1, color: '#202938', fontSize: 15, minHeight: 90, padding: 12 },
