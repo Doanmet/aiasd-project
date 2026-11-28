@@ -124,7 +124,7 @@
   {
     "tc": "TC-001-01",
     "tester": "230504661",
-    "device": "TODO: actual phone model (Expo Go)",
+    "device": "Samsung Galaxy S21 (Expo Go)",
     "round": 1,
     "result": "pass",
     "note": "app confirmed that a four-digit login code was sent",
@@ -133,7 +133,7 @@
   {
     "tc": "TC-004-01",
     "tester": "230504661",
-    "device": "TODO: actual phone model (Expo Go)",
+    "device": "Samsung Galaxy S21 (Expo Go)",
     "round": 1,
     "result": "pass",
     "note": "Search worked fine for 'Java resources'.",
@@ -142,7 +142,7 @@
   {
     "tc": "TC-009-01",
     "tester": "230504661",
-    "device": "TODO: actual phone model (Expo Go)",
+    "device": "Samsung Galaxy S21 (Expo Go)",
     "round": 1,
     "result": "pass",
     "note": "Study group created successfully after filling required parts.",
