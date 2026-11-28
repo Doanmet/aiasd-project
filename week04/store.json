@@ -33,6 +33,15 @@
       "Ömerfaruk Türkhan"
     ],
     "privacy_url": "https://github.com/Doanmet/aiasd-project/blob/main/PRIVACY.md",
-    "evidence": ""
+    "evidence": "week04/week04huwei.png"
+  },
+  "S4": {
+    "date": "2026-11-21",
+    "track": "Expo Go, no store test",
+    "version": "1.0.0 in Expo Go",
+    "testers_in_lecture": ["220504534", "230504610", "230504639", "230504510", "230504661"],
+    "testers_outside": [],
+    "bugs": 0,
+    "fixed": 0
   }
 }
