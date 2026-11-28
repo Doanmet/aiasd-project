@@ -79,4 +79,6 @@ This is a student project, and I do not plan to charge students. A university co
 - 2026-11-07 — Changed the selected store from Samsung Galaxy Store to Huawei AppGallery and applied for the Huawei developer account (S1).
 - 2026-11-17 — I added a WikiCampus guide chatbot to help students learn the app. This adds REQ-012 (must), TC-012-01 and TC-013-01 (manual), plus the POST /chat row in week05/api.md; the updated files are week02/requirements.json, week04/test_cases.json, and week05/api.md.
 - 2026-11-21 — CR-04: the server now keeps posts, groups, and daily chatbot counts in SQLite; the architecture now shows SQLite and the OpenAI API. Added the public privacy notice in PRIVACY.md.
-- 2026-11-21 — CR-05: changed the chatbot provider to Groq to use its free tier; affects `server/chat.py`, `server/.env.example`, `week05/DESIGN.md`, and `PRIVACY.md`.
+- 2026-11-21 — CR-05: changed the chatbot provider to Groq to use its free service; affects `server/chat.py`, `server/.env.example`, `week05/DESIGN.md`, and `PRIVACY.md`.
+- 2026-11-28 — CR-06: I added four chatbot server tests and a way to report an answer.
+week02/requirements.json (REQ-013), week04/test_cases.json (TC-012-02 to TC-012-05 and TC-013-02), week05/api.md (POST /chat/report), server/chat.py, server/tests/test_chat.py, mobile/src/app/chat.tsx and PROPOSAL.md are changed.

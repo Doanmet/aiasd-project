@@ -19,3 +19,4 @@ Feature routes have matching routes in server/main.py. Until the feature is buil
 | GET | /auth/me | — | 200 {"email":"student@example.com"} | 401 no or invalid token | REQ-001 |
 | GET | /posts | — | 200 {"items":[{"id":1,"title":"Database Systems Exam","category":"courses","content":"Does anyone have revision notes?"}]} | 401 not signed in | REQ-002 |
 | POST | /chat | {"message":"How do I create a discussion topic?"} (token required)  | 200 {"answer":"..."}  | 401 no or invalid token · 429  reached daily message limit · 503 LLM API unavailable or timed out  | REQ-012 |
+| POST | /chat/report | {"answer":"...","reason":"..."} (token required) | 201 {"received":true} | 401 not signed in · 422 answer or reason is missing or too long | REQ-013 |
