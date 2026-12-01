@@ -25,6 +25,29 @@
       "req": "REQ-009",
       "task": "Find a study group for Database Systems and join.",
       "done_when": "There is a DB study group in the app riht now user finds it in the study group list and enters."
+    },
+    {
+      "id": "UAT-02",
+      "category": "account",
+      "req": "REQ-001",
+      "task": "Register with a code that comes to your mail.",
+      "done_when": "User should have legit mail account and enter it correctly."
+    },
+    {
+      "id": "UAT-03",
+      "category": "core",
+      "req": "REQ-001",
+      "task": "Try to register with wrong or expired register code and fail.",
+      "done_when": "User should enter their mail correctly after that should wait to expire it or enter a wrong code."
+    },
+    {
+      "id": "UAT-04",
+      "category": "feature",
+      "req": "REQ-002",
+      "task": "Share a post about a course you would like to get info.",
+      "done_when": "User should enter correctly and fulfill the necessery parts."
     }
+
+
   ]
 }
