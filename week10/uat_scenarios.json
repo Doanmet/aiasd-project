@@ -15,9 +15,16 @@
     {
       "id": "UAT-01",
       "category": "core",
-      "req": "",
-      "task": "",
-      "done_when": ""
+      "req": "REQ-004",
+      "task": "Register and serach Java course materials.",
+      "done_when": "User should be registered with email and there should be a Java course source at use."
+    },
+    {
+      "id": "UAT-06",
+      "category": "feature",
+      "req": "REQ-009",
+      "task": "Find a study group for Database Systems and join.",
+      "done_when": "There is a DB study group in the app riht now user finds it in the study group list and enters."
     }
   ]
 }
