@@ -4,7 +4,7 @@
     "build: the link of your new build with the Demo button (ASSIGNMENT_10 §4.5): the expo.dev link of an Expo Android build, the link of a GitHub release named week10 with your APK (not Expo), or the public TestFlight link (Apple App Store). Write it by the end of the lecture.",
     "Your repository is private; never write these values in your code or in .env.example. You may delete this block after you read it. The checker ignores it."
   ],
-  "email": "",
-  "code": "",
-  "build": ""
+  "email": "review@wikicampus.example",
+  "code": "2468",
+  "build": "https://expo.dev/artifacts/eas/1KR7gXLNSKD0-SSeiJ55T9UTvrXL_642cE7Kn7kR5Fs.apk?utm_source=chatgpt.com"
 }

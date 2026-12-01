@@ -15,14 +15,36 @@
   "runs": [
     {
       "uat": "UAT-01",
-      "participant": "",
+      "participant": "220504015",
       "kind": "rehearsal",
-      "device": "",
-      "version": "",
-      "result": "",
-      "minutes": 0,
-      "note": "",
-      "evidence": ""
+      "device": "Lenovo Tab M10 android 16",
+      "version": "1.0.0",
+      "result": "done",
+      "minutes": 2,
+      "note": "Registered with email and found the Java course material without problems.",
+      "evidence": "uat/220504015_UAT-01.jpg"
+    },
+    {
+      "uat": "UAT-02",
+      "participant": "220504015",
+      "kind": "rehearsal",
+      "device": "Lenovo Tab M10 android 16",
+      "version": "1.0.0",
+      "result": "done",
+      "minutes": 3,
+      "note": "Verification code came to my email. I entered it and registered successfully.",
+      "evidence": "uat/220504015_UAT-02.jpg"
+    },
+    {
+      "uat": "UAT-03",
+      "participant": "220504015",
+      "kind": "rehearsal",
+      "device": "Lenovo Tab M10 android 16",
+      "version": "1.0.0",
+      "result": "done",
+      "minutes": 4,
+      "note": "Entered a wrong code and then an expired code. Both failed and the app showed an error as expected.",
+      "evidence": "uat/220504015_UAT-03.jpg"
     }
   ]
 }
