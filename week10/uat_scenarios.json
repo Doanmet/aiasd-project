@@ -28,7 +28,7 @@
     },
     {
       "id": "UAT-03",
-      "category": "core",
+      "category": "error",
       "req": "REQ-001",
       "task": "Try to register with wrong or expired register code and fail.",
       "done_when": "User should enter their mail correctly after that should wait to expire it or enter a wrong code."
@@ -60,6 +60,13 @@
       "req": "REQ-012",
       "task": "Ask a question to chatbot about wikicampus.",
       "done_when": "When user entered the app corretly and ask relative question."
+    },
+    {
+      "id": "UAT-08",
+      "category": "feature",
+      "req": "REQ-013",
+      "task": "Report the respond of chatbot.",
+      "done_when": "When user gets a respond from chatbot, user writes short explanation."
     }
 
 
