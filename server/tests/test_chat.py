@@ -58,7 +58,9 @@ def test_TC_012_05_the_chatbot_returns_503_when_the_model_is_unavailable(monkeyp
 
 def test_TC_013_02_a_signed_in_user_can_report_a_chatbot_answer(monkeypatch):
     saved = []
-    monkeypatch.setattr("server.chat.save_state", lambda name, value: saved.append((name, value.copy())))
+    monkeypatch.setattr(
+        "server.chat.save_state", lambda name, value: saved.append((name, value.copy()))
+    )
     reports.clear()
     _, headers = someone()
     response = client.post(

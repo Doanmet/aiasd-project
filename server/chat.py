@@ -108,7 +108,9 @@ def chat(body: ChatRequest, user: str = Depends(current_user)) -> dict[str, str]
             try:
                 provider_error = error.response.json().get("error", {})
                 if isinstance(provider_error, dict):
-                    provider_code = provider_error.get("code") or provider_error.get("type") or "unknown"
+                    provider_code = (
+                        provider_error.get("code") or provider_error.get("type") or "unknown"
+                    )
             except ValueError:
                 pass
         logger.warning("LLM API rejected the request: status=%s code=%s", status, provider_code)
