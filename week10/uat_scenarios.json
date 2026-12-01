@@ -20,13 +20,6 @@
       "done_when": "User should be registered with email and there should be a Java course source at use."
     },
     {
-      "id": "UAT-06",
-      "category": "feature",
-      "req": "REQ-009",
-      "task": "Find a study group for Database Systems and join.",
-      "done_when": "There is a DB study group in the app riht now user finds it in the study group list and enters."
-    },
-    {
       "id": "UAT-02",
       "category": "account",
       "req": "REQ-001",
@@ -46,6 +39,27 @@
       "req": "REQ-002",
       "task": "Share a post about a course you would like to get info.",
       "done_when": "User should enter correctly and fulfill the necessery parts."
+    },
+    {
+      "id": "UAT-05",
+      "category": "feature",
+      "req": "REQ-003",
+      "task": "Open a post and read the full content; title, category, message and replies.",
+      "done_when": "User should be entered the app and choose a post to read."
+    },
+    {
+      "id": "UAT-06",
+      "category": "feature",
+      "req": "REQ-009",
+      "task": "Find a study group for Database Systems and join.",
+      "done_when": "There is a DB study group in the app riht now user finds it in the study group list and enters."
+    },
+    {
+      "id": "UAT-07",
+      "category": "chatbot",
+      "req": "REQ-012",
+      "task": "Ask a question to chatbot about wikicampus.",
+      "done_when": "When user entered the app corretly and ask relative question."
     }
 
 
