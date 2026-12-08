@@ -63,7 +63,8 @@ Answered: 1 — I will add a "Delete account" button in Settings. The app will a
 Wrong: 2 — The assistant said rules 4.13 and 4.14 are about user content. I read them on the Huawei page. 4.13 is about terrorist groups, and 4.14 is about content that hurts religious or racial groups. The right rule for user content is 4.18. So the rule numbers in reason 2 are wrong. (Reason 3 also has a small mistake: 7.11 is about HTTPS, not sharing with third parties.)
 
 ## C. The host
-
+| Part | Host | Plan | Ends on | Where I read it (link) | Checked on |
+|---|---|---|---|---|---|
 | Server | Railway | Trial | 2027-01-05, or earlier if the trial credit runs out | https://railway.com/project/0850a76d-41c7-4697-98bc-c2a2b9f2bc44/service/a243e1d7-3dc8-4ebf-94a5-d5971ac841bc?environmentId=f1180888-223c-4e92-b307-3eb4bea1c0a8  | 2026-12-08 |
 | Database | SQLite on the Railway server; no separate database service | No separate plan; stored with the server | Same as the server trial | https://railway.com/project/0850a76d-41c7-4697-98bc-c2a2b9f2bc44/service/a243e1d7-3dc8-4ebf-94a5-d5971ac841bc?environmentId=f1180888-223c-4e92-b307-3eb4bea1c0a8  | 2026-12-08 |
 
