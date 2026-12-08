@@ -11,18 +11,18 @@
   "week": 11,
   "given": [
     {
-      "owner": "",
-      "device": "",
-      "version": "",
-      "issue": 0,
-      "findings": 0
+      "owner": "220504015",
+      "device": "Xiaomi 17T",
+      "version": "1.0.3",
+      "issue": 19,
+      "findings": 2
     },
     {
-      "owner": "",
-      "device": "",
-      "version": "",
-      "issue": 0,
-      "findings": 0
+      "owner": "220504534",
+      "device": "Xiaomi 17T",
+      "version": "1.0.5",
+      "issue": 24,
+      "findings": 2
     }
   ]
 }
